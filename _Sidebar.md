@@ -1,3 +1,5 @@
+# Home
+
 [Home](https://github.com/rameloni/tywaves-chisel-demo/wiki)
 
 # Solution choice
