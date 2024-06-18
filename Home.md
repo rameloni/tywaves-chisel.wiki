@@ -1,1 +1,1 @@
-Welcome to the tywaves-chisel-demo wiki!
+This wiki contains details about the internals of the Tywaves project. It provides explanations of the tools involved in the project, the software architecture and pipeline, including the changes and contributions made to the Chisel and CIRCT repositories.
