@@ -180,10 +180,10 @@ class GCD extends Module {
   io.resultIsValid := y === 0.U
 }
 ```
-
-| Only VCD loaded                                    | Tywaves (VCD + symbol table)                                |
-|----------------------------------------------------|-------------------------------------------------------------|
-| ![VCD GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/vcd-gcd-waveform.png) | ![Tywaves GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/tywaves-gcd-waveforms.png) |
+|||
+|:----------------------------------------------------|:-------------------------------------------------------------|
+| Only VCD loaded                                    | ![VCD GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/vcd-gcd-waveform.png)                              |
+| Tywaves (VCD + symbol table) | ![Tywaves GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/tywaves-gcd-waveforms.png) |
 
 # Features
 
