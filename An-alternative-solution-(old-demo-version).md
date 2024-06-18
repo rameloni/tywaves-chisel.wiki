@@ -183,7 +183,7 @@ class GCD extends Module {
 
 | Only VCD loaded                                    | Tywaves (VCD + symbol table)                                |
 |----------------------------------------------------|-------------------------------------------------------------|
-| ![VCD GCD waveform](./images/vcd-gcd-waveform.png) | ![Tywaves GCD waveform](./images/tywaves-gcd-waveforms.png) |
+| ![VCD GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/vcd-gcd-waveform.png) | ![Tywaves GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/tywaves-gcd-waveforms.png) |
 
 # Features
 
