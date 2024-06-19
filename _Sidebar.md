@@ -4,7 +4,7 @@
 
 # Implementation internals
 
-[Tywaves internals](https://github.com/rameloni/tywaves-chisel-demo/wiki/Tywaves-Internals)
+[Tywaves internals](https://github.com/rameloni/tywaves-chisel-demo/wiki/Tywaves-internals)
 
 
 # Solution choice
