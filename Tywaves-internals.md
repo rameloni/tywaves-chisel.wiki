@@ -1,3 +1,7 @@
+# Table of contents
+- [Chisel simulation pipeline](#chisel-simulation-pipeline)
+- [Tywaves: Software architecture](#tywaves-software-architecture)
+
 # Chisel simulation pipeline
 
 In order to create a typed waveform viewer, I first needed to figure out how the values of signals stored in a trace file could be associated with their respective Chisel representation. In other words, how a Chisel circuit is simulated and how it is compiled to Verilog.
