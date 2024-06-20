@@ -14,8 +14,9 @@ Since svsim is not a testing framework like ChiselTest, it should be used togeth
 The figure below shows a high-level diagram of the architecture of ChiselSim and its integration with firtool and existing Verilog simulators.
 
 <!--![ChiselSim pipeline diagram](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/0e7ccb55-b4e5-4031-912e-b3b210dd3fe2)-->
-![ChiselSim pipeline diagram](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/1b8d70f1-24c6-42b6-8ee8-5286022b1638)
-
+| ![ChiselSim pipeline diagram](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/1b8d70f1-24c6-42b6-8ee8-5286022b1638) |
+| :---------------------------------------------------------------------------------------------------------------------------------- |
+| Fig. 1 - Chisel simulation diagram (relationship between user code, chisel library, the firtool compiler and external Verilog simulators)    |
 
 As shown in the figure the user can run tests using high-level simulators as interfaces between the testbench code and ChiselSim. The simulator should expose the PeekPoke API and, in turn, invoke svsim for the actual low-level simulation.
 Svsim internally uses `ChiselStage` to link **chisel** with the **firrtl-verilog** compilation, then passes the emitted SystemVerilog circuit to an existing hardware backend simulator (currently, Verilator and VCS are the 2 supported backends).
@@ -39,7 +40,9 @@ Therefore, both Chisel elaboration stages and ChiselSim itself necessitate an up
 The diagram below provides an overview of the software architecture of the project and shows how tywaves integrates in the Chisel compilation pipeline to achieve the [goals addressed](https://github.com/rameloni/tywaves-chisel-demo/tree/update-readme-for-v0.3.0?tab=readme-ov-file#tywaves-project-a-type-based-waveform-viewer-for-chisel-and-tydi-chisel). 
 It is essentially an extension of the "standard" chisel pipeline from the previous figure.
 
-![Tywaves project: software architecture](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/ec6a080f-04a6-4f69-bd0d-406114e5ac9d)
+| ![Tywaves project: software architecture](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/ec6a080f-04a6-4f69-bd0d-406114e5ac9d) |
+| :---- |
+| Fig. 2 - Integration of Tywaves in the ChiselSim pipeline |
 
 The images show 3 additional components:
 
