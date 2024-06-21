@@ -6,6 +6,7 @@
 
 [Tywaves internals](https://github.com/rameloni/tywaves-chisel-demo/wiki/Tywaves-internals)
 
+[Changes in Chisel](https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-Chisel)
 
 # Solution choice
 
