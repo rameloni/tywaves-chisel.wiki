@@ -15,7 +15,7 @@ class MyBundle(size: Int) extends Bundle {
       val x: UInt = UInt(8.W)
    }
 }
-val inBundle  : MyBundle = IO(Input(new MyBundle(10)))
+val inBundle  : MyBundle = IO(Input(new MyBundle(size = 10)))
 val wireBundle: MyBundle = Wire(new MyBundle(7))
 val outBundle : MYBundle = IO(Output(new MyBundle(9))) 
 ```
