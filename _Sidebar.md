@@ -8,6 +8,8 @@
 
 [Changes in Chisel](https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-Chisel)
 
+[Changes in CIRCT)(https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-CIRCT)
+
 # Solution choice
 
 [An analysis of 2 alternative solutions](https://github.com/rameloni/tywaves-chisel-demo/wiki/An-analysis-of-2-alternative-solutions)
