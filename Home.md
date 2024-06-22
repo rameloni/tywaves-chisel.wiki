@@ -1,1 +1,1 @@
-This wiki contains details about the internals of the Tywaves project. It provides explanations of the tools involved in the project, the software architecture and pipeline, including the changes and contributions made to the Chisel and CIRCT repositories.
+This wiki contains details about the **internals of the Tywaves project**. It explains the tools involved in the project, the software architecture, and the pipeline, including the changes and contributions made to the Chisel and CIRCT repositories.
