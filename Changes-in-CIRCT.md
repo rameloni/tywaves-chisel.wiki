@@ -1,1 +1,1 @@
-Changes in CIRCT: consuming the tywaves annotations in the debug dialect
+# Changes in CIRCT: consuming the tywaves annotations in the [debug dialect](https://circt.llvm.org/docs/Dialects/Debug/)
