@@ -8,7 +8,11 @@
 
 [Changes in Chisel](https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-Chisel)
 
-[Changes in CIRCT)(https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-CIRCT)
+[Changes in CIRCT](https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-CIRCT)
+
+[Waveform GUI: Tywaves-rs and Surfer](https://github.com/rameloni/tywaves-chisel-demo/wiki/Waveform-GUI:-Tywaves%E2%80%90rs-and-Surfer)
+
+[Full tywaves pipeline explained](https://github.com/rameloni/tywaves-chisel-demo/wiki/Full-tywaves-pipeline-explained)
 
 # Solution choice
 
