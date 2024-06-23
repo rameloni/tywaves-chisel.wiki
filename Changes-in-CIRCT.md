@@ -1,3 +1,16 @@
+# Table of Contents
+<!-- no toc -->
+- [Changes in CIRCT: consuming the tywaves annotations in the debug dialect](#changes-in-circt-consuming-the-tywaves-annotations-in-the-debug-dialect)
+  - [Consuming the Tywaves annotations](#consuming-the-tywaves-annotations)
+  - [New debug dialect operations](#new-debug-dialect-operations)
+    - [Updated `dbg.variable` operation](#updated-dbgvariable-operation)
+    - [`dbg.subfield` operation](#dbgsubfield-operation)
+    - [`dbg.moduleinfo` operation](#dbgmoduleinfo-operation)
+    - [Example without the updated operations](#example-without-the-updated-operations)
+    - [Example with the updated operations](#example-with-the-updated-operations)
+  - [New HGLDD fields](#new-hgldd-fields)
+  - [Opportunities for future work](#opportunities-for-future-work)
+
 # Changes in CIRCT: consuming the tywaves annotations in the debug dialect
 
 Once the debug type information is propagated to firrtl through the Tywaves Annotation, it can be used by `firtool` to 
