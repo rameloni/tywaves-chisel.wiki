@@ -131,11 +131,11 @@ b001011001 #
 <!-- This is because the internal workings of Surfer -->
 
 ## Reasons for a separate library
-
+<!--
 There are 3 reasons for creating a separate library and not implementing it directly in Surfer:
 1. Decoupling: Surfer is a waveform viewer, and it should not be tied to a specific input format. By creating a separate
 2. Stability: hgldd is not under my control, so a change in it may break the viewer entirely, leading to significant changes
-
+-->
 # Changes in [Surfer](https://gitlab.com/surfer-project/surfer)
 
 Thanks to `tywaves-rs` the changes in Surfer are minimal. They imply only:
