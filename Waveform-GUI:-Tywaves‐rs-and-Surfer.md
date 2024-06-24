@@ -10,13 +10,13 @@
 
 # Waveform GUI
 
-The waveform visualization covers a significant role in the project, since it represents the part of interaction with the
+The waveform visualization covers a significant role in the project since it represents the part of interaction with the
 user. There exist several open-source waveform viewers on the market, as explained in the 
 [software architecture](https://github.com/rameloni/tywaves-chisel-demo/wiki/Tywaves-internals#tywaves-software-architecture) 
 section, [Surfer](https://gitlab.com/surfer-project/surfer) was chosen as visualizer for the project since, unlike GTKWave,
 it is built with a focus on extensibility, providing a more straightforward way to add new features.
 
-In the following sections, I present a library for tywaves which can be used by Surfer to read and manipulate the debug
+In the following sections, I present a library for tywaves which Surfer can use to read and manipulate the debug
 information emitted by the Chisel compiltion, and the changes in Surfer to support typed visualizations.
 
 ## Tywaves-rs
@@ -38,7 +38,7 @@ the tywaves project. The library implements internally 3 submodules:
 The HGLDD format is neither under my direct control nor under the control of the surfer development team nor a stable 
 standard (yet). Therefore, if surfer uses that representation directly, a change on it may break the viewer entirely, 
 likely requiring significant changes. Having a more efficient, multithreaded intermediate representation is a better 
-choice. Doing so allows to decouple Surfer from HGLDD, such that a change in HGLDD will not require significant changes
+choice. Doing so allows decoupling Surfer from HGLDD, such that a change in HGLDD will not require significant changes
 in Surfer nor Tyvcd but only in the parser and builder of tywaves-rs. 
 
 <!-- the builder for a common trait to build tyvcd for compatibility to potentially other files than hgldd -->
@@ -72,9 +72,9 @@ impl GenericBuilder for TyVcdBuilder<Hgldd> {
 The HGLDD file format [does not have a formal specification](https://discourse.llvm.org/t/hgldd-format-description/77653/2?u=rameloni)
 yet rather than the comments in the source code. Thus, this library tried to extract the information from the code and 
 document it more clearly with rust doc. The documentation is available through documenting the [`Hgldd`](https://github.com/rameloni/tywaves-rs/blob/main/src/hgldd/spec.rs) 
-struct itself. Here an example of it:
+struct itself. Here, an example of it:
 
-![alt text](image.png)
+![hgldd-doc](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/c1a6b4c8-30f2-4f42-bb0e-2f1a84628a90)
 
 > It is not published in crates.io yet, but it can be compiled locally:
 > ```bash
@@ -85,7 +85,7 @@ struct itself. Here an example of it:
 
 ### Vcd rewrite
 
-The 3rd submodule in the library implements a VCD re-writer which concatenates all the flatteneed fields
+The 3rd submodule in the library implements a VCD re-writer which concatenates all the flattened fields
 of an aggregate signal from the source VCD into a single value.
 
 For example, given the following aggregate in hgldd the resulting VCD file will be rewritten as follows:
