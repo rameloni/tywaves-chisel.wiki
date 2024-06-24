@@ -1,0 +1,193 @@
+@startuml
+' The testbench code
+!define TYWAVES_BG  00BEBF
+!define TYWAVES_TXT DarkCyan
+!function $tywaves_txt($txt)
+!return "<color:#DarkCyan>" + $txt + "</color>"
+!endfunction
+
+skinparam ArrowFontSize 14
+
+<style>
+root {
+  LineColor black
+  Shadowing 0
+}
+sequenceDiagram {
+
+  group {
+    LineThickness 2 
+    LineColor TYWAVES_TXT
+    LineStyle 3
+    padding 50
+    margin 50
+  }
+  groupHeader {
+    FontStyle plain
+    BackGroundColor TYWAVES_BG
+    LineColor TYWAVES_TXT
+    LineStyle 3
+    padding 10
+    margin 10
+  }
+}
+</style>
+
+
+' The user launches the simulation
+participant TestBench as User
+participant "Tywaves\nSimulator" as TopSimulator #TYWAVES_BG
+participant "Parametric\nSimulator" as UnderlyingSimulator #TYWAVES_BG
+participant "Typed\nConverter" as TypedConverter #TYWAVES_BG
+participant Workspace 
+participant ChiselStage
+participant PhaseManager
+participant WorkspaceCompiler
+
+
+User -> TopSimulator : simulate
+' launch the simulation
+activate TopSimulator
+
+    ' preliminary settings
+    TopSimulator -[#TYWAVES_TXT]> TopSimulator : $tywaves_txt("set final settings")
+
+    ' val simulator = new TywavesSimulator // TywavesSimulator extends ParametricSimulator
+    TopSimulator -> UnderlyingSimulator : simulate
+    
+    ' launch the simulation
+    activate UnderlyingSimulator
+        UnderlyingSimulator -[#TYWAVES_TXT]> UnderlyingSimulator : $tywaves_txt("set internal settings")  
+        note right of UnderlyingSimulator #TYWAVES_BG
+        Simulator settings set
+        end note
+        ' workspace setup
+        ' workspace.reset()
+        UnderlyingSimulator -> Workspace : reset 
+        activate Workspace
+        ' val elaboratedModule = workspace.elaborateGeneratedModule({ () => module }, firtoolArgs)
+        UnderlyingSimulator -> Workspace : elaborateGeneratedModule
+            Workspace -> ChiselStage : execute
+            activate ChiselStage
+            
+                ChiselStage -> PhaseManager : transform
+                activate PhaseManager
+                ' PhaseManager -> PhaseManager : run preliminary \nphases
+                ' create Elaborate
+                ' PhaseManager -> Elaborate : run
+                ' Elaborate --> PhaseManager : ChiselCircuitAnno
+
+                ' create Convert
+                ' PhaseManager -> Convert : run
+                ' Convert --> PhaseManager : FirrtlCircuitAnno
+
+                ' create CIRCT
+                ' PhaseManager -> CIRCT : run
+                ' activate CIRCT
+                ' CIRCT --> PhaseManager : Circuit
+
+                PhaseManager -> PhaseManager : run Elaborate
+                note right of PhaseManager #lightyellow
+                Chisel IR generated
+                end note
+                PhaseManager -> PhaseManager : run Convert
+                note right of PhaseManager #lightyellow
+                Firrtl IR generated
+                end note
+                ' PhaseManager -> PhaseManager : run CIRCT
+
+                create participant Firtool #lightgreen
+                PhaseManager -> Firtool : run CIRCT compilation
+                activate Firtool
+                ' PhaseManager -> Firtool : run for verilog compilation
+                ...
+                ' note left of Firtool #lightyellow
+                ' Running CIRCT 
+                ' compilation
+                ' end note
+                Firtool -> Workspace : Verilog File
+                deactivate Firtool
+                deactivate PhaseManager
+                
+            note left of ChiselStage #lightyellow
+            Circuit compiled to verilog
+            end note
+            deactivate ChiselStage
+        UnderlyingSimulator <-- Workspace 
+        
+        ' workspace.generateAdditionalSources()
+        UnderlyingSimulator -> Workspace : generateAdditionalSources
+        Workspace -> Workspace : 
+            ' create participant Verilator #lightgreen
+
+        ' processBackends(compiler)
+
+        UnderlyingSimulator -> WorkspaceCompiler : processBackends
+            activate WorkspaceCompiler
+            WorkspaceCompiler -> Workspace : compile for Verilator
+            Workspace --> WorkspaceCompiler : simulation executable
+            
+            create participant Verilator #lightgreen
+            WorkspaceCompiler -> Verilator : run Simulation
+            activate Verilator
+            ...
+            Verilator -> WorkspaceCompiler : 
+            deactivate Verilator
+
+            WorkspaceCompiler --> TopSimulator : simulation\nresult
+            deactivate WorkspaceCompiler
+
+        deactivate Workspace
+        
+    deactivate UnderlyingSimulator
+
+    ' create extra hgldd debug information (optional)
+    opt if settings.exists(_.isInstanceOf[Tywaves]) && trace generated
+        TopSimulator -[#TYWAVES_TXT]> TypedConverter : $tywaves_txt(createDebugInfoHgldd)
+        activate TypedConverter
+            TypedConverter -[#TYWAVES_TXT]> ChiselStage : $tywaves_txt(execute with debug)
+            activate ChiselStage
+                ChiselStage -> PhaseManager : transform
+                activate PhaseManager
+                PhaseManager -> PhaseManager : run Elaborate
+                PhaseManager -[#TYWAVES_TXT]> PhaseManager : $tywaves_txt("run AddTywavesAnnotations")
+                PhaseManager -> PhaseManager : run Convert
+                note right of PhaseManager #TYWAVES_BG
+                Extra debug information: tywaves annotations in firrtl
+                end note
+                ' PhaseManager -> PhaseManager : run CIRCT
+
+                create participant Firtool #lightgreen
+                ' PhaseManager -> Firtool : run for verilog\ncompilation
+                PhaseManager -> Firtool : run CIRCT compilation with -g and --emit-hgldd
+                activate Firtool
+                ...
+                Firtool --[#TYWAVES_TXT]> TopSimulator : $tywaves_txt(HGLDD with additional debug information)
+                deactivate Firtool
+
+                deactivate PhaseManager
+                
+        
+            deactivate ChiselStage
+        deactivate TypedConverter
+        ' launch the waveform viewer (optional)
+        opt WithTywavesWaveforms(true)
+            create participant WaveformViewer #lightgreen 
+            TopSimulator -> WaveformViewer : run(vcdPath, hglddPath)
+        end
+    end
+return simulation result
+deactivate TopSimulator
+
+
+skinparam legend {
+  backgroundColor #GhostWhite
+  entrySeparator #GhostWhite
+}
+legend top right 
+  <#GhostWhite,#GhostWhite>|        |= Legend |
+  |<#TYWAVES_BG>   | Part of tywaves (new or updated components) |
+  |<#lightgreen>  | External tools |
+endlegend
+
+@enduml
