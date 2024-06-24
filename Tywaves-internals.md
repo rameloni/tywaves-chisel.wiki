@@ -1,4 +1,5 @@
 # Table of contents
+<!-- no toc -->
 - [Chisel simulation pipeline](#chisel-simulation-pipeline)
 - [Tywaves: Software architecture](#tywaves-software-architecture)
 
@@ -48,7 +49,7 @@ The images show 3 additional components:
 
 - Tywaves-Chisel API: a scala library for **managing easily a "tywaves simulation"**, internally implementing two high-level "PeekPoke" simulators with **more advanced functionalities** compared to `EphemeralSimulator` such as the emission of a trace file. A list of supported simulator settings are available [here](https://github.com/rameloni/tywaves-chisel-demo/tree/update-readme-for-v0.3.0?tab=readme-ov-file#list-of-available-settings-of-the-simulators).
 - [tywaves-rs](https://github.com/rameloni/tywaves-rs): a rust library to parse the debug file (HGLDD) emitted by firtool, with the **additional Chisel type information** that tywaves introduces, and convert it to a usable well-defined data structure in rust, to link debug information with values from a trace file.
-- [Surfer-tywaves](https://gitlab.com/rameloni/surfer-tywaves-demo): a waveform viewer with a focus on **extensibility**. Although GTKWave is the most widely used open-source waveform viewer, it does not offer a great opportunity for extensibility to new features. Therefore, adding functionality would have required much more time and effort (https://github.com/gtkwave/gtkwave/issues/308). On the other hand, Surfer is built with a focus on flexibility which made it the preferred choice.
+- [Surfer-tywaves](https://gitlab.com/rameloni/surfer-tywaves-demo): a waveform viewer with a focus on **extensibility**. Although GTKWave is one of the most widely used open-source waveform viewer, it does not offer a great opportunity for extensibility to new features. Therefore, adding functionality would have required much more time and effort (https://github.com/gtkwave/gtkwave/issues/308). On the other hand, Surfer is built with a focus on flexibility which made it the preferred choice.
 
 In addition to these new components, the project implied an **update** of ChiselSim, ChiselStage, and Firtool in order to generate and propagate debug information from Chisel, passing through the CIRCT debug dialect and HGLDD, to a waveform visualizer. 
 

@@ -1,3 +1,18 @@
+# Table of contents
+<!-- no toc -->
+- [Tywaves demo project: Chisel backend (old approach, until v0.2.1)](#tywaves-demo-project-chisel-backend-old-approach-until-v021)
+- [Table of contents](#table-of-contents-1)
+- [Installation](#installation)
+  - [Prerequisite: Install surfer-tywaves-demo](#prerequisite-install-surfer-tywaves-demo)
+  - [Install and publish locally this library](#install-and-publish-locally-this-library)
+- [Use it on your project](#use-it-on-your-project)
+    - [Use TywavesSimulator](#use-tywavessimulator)
+    - [Use ParametricSimulator](#use-parametricsimulator)
+- [Example output](#example-output)
+- [Features](#features)
+- [How it works internally](#how-it-works-internally)
+  - [Drawbacks](#drawbacks)
+
 # Tywaves demo project: Chisel backend (old approach, until v0.2.1) 
 
 Demo backend of the Tywaves project: a type based waveform viewer for Chisel
@@ -33,14 +48,19 @@ addressed [here](https://github.com/rameloni/Tydi-Chisel-testing-frameworks-anal
 
 # Table of contents
 
+- [Table of contents](#table-of-contents)
+- [Tywaves demo project: Chisel backend (old approach, until v0.2.1)](#tywaves-demo-project-chisel-backend-old-approach-until-v021)
+- [Table of contents](#table-of-contents-1)
 - [Installation](#installation)
-    - [Install surfer-tywaves-demo](#install-surfer-tywaves-demo)
-    - [Publish locally this scala project](#publish-locally-this-scala-project)
+  - [Prerequisite: Install surfer-tywaves-demo](#prerequisite-install-surfer-tywaves-demo)
+  - [Install and publish locally this library](#install-and-publish-locally-this-library)
 - [Use it on your project](#use-it-on-your-project)
+    - [Use TywavesSimulator](#use-tywavessimulator)
+    - [Use ParametricSimulator](#use-parametricsimulator)
 - [Example output](#example-output)
 - [Features](#features)
 - [How it works internally](#how-it-works-internally)
-    - [Drawbacks](#drawbacks)
+  - [Drawbacks](#drawbacks)
 
 # Installation
 
@@ -180,9 +200,9 @@ class GCD extends Module {
   io.resultIsValid := y === 0.U
 }
 ```
-|||
-|:----------------------------------------------------|:-------------------------------------------------------------|
-| Only VCD loaded                                    | ![VCD GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/vcd-gcd-waveform.png)                              |
+|                              |                                                                                                                                |
+| :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| Only VCD loaded              | ![VCD GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/vcd-gcd-waveform.png)          |
 | Tywaves (VCD + symbol table) | ![Tywaves GCD waveform](https://github.com/rameloni/tywaves-chisel-demo/blob/v0.2.1-SNAPSHOT/images/tywaves-gcd-waveforms.png) |
 
 # Features

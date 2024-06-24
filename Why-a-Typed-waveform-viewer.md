@@ -1,4 +1,5 @@
 # Table of contents
+<!-- no toc -->
 - [The concept of a typed waveform viewer: origins](https://github.com/rameloni/tywaves-chisel-demo/wiki/Why-a-Typed-waveform-viewer#the-concept-of-a-typed-waveform-viewer-origins)
 - [Extending the concept to Chisel](https://github.com/rameloni/tywaves-chisel-demo/wiki/Why-a-Typed-waveform-viewer#extending-the-concept-to-chisel)
    - [Example of tydi-lang code and respective Chisel code](https://github.com/rameloni/tywaves-chisel-demo/wiki/Why-a-Typed-waveform-viewer#example-of-tydi-lang-code-and-respective-chisel-code)

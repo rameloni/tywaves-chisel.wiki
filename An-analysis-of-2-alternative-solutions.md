@@ -1,3 +1,11 @@
+# Table of contents
+<!-- no toc -->
+- [A recall to the project objectives](#a-recall-to-the-project-objectives)
+- [Potential solutions](#potential-solutions)
+  - [Proposal 1: Full external implementation](#proposal-1-full-external-implementation)
+  - [Proposal 2: Implementation integrated in the chisel compilation pipeline](#proposal-2-implementation-integrated-in-the-chisel-compilation-pipeline)
+- [Conclusion](#conclusion)
+
 # A recall to the project objectives
 
 In order to display waveforms of a Chisel circuit while **preserving source code "representation"** the project should:
