@@ -1,0 +1,176 @@
+@startuml
+
+set separator none
+!includesub tywaves-rs-hgldd.puml!HGLDD
+
+
+package "spec.rs" {
+    ' implementations: TraceFinder
+    struct "TyVcd" {
+        + scopes: HashMap<ScopeId, Arc<RwLock<ScopeDef>>>
+        ' no methods
+    }
+
+
+    struct "ScopeDef" {
+        ' these fields are external structs
+        - _id_trace_value: TraceValue
+        + subscopes: HashMap<ScopeId,Arc<RwLock<ScopeDef>>>
+        + variables: Vec<Variable>
+        + name: String
+        + high_level_info: TypeInfo
+        __ constructors __
+        + empty(): ScopeDef
+        + from_other(other: &ScopeDef): ScopeDef
+        __ finders __
+        - find_subscope(): Option<Arc<RwLock<ScopeDef>>>
+        - find_variable(): Option<&Variable>
+    }
+
+
+
+    struct "Variable" {
+        - _trace_value: TraceValue
+        + name: String
+        + high_level_info: TypeInfo
+        ' todo: make its own struct
+        + kind: VariableKind
+
+        + new(): Variable
+        # update_trace_value(&mut self, trace_value: TraceValue)
+        - find_var(&self, trace_name: &str) -> Option<&Self>
+    }
+
+
+
+    struct "TypeInfo" {
+        + type_name: String
+        + params: Vec<ConstructorParams>
+        + new(): TypeInfo
+    }
+
+
+    struct "ConstructorParams" {
+        + name: String
+        + tpe: String
+        + value: Option<String>
+        ' no methods
+    }
+
+
+    enum VariableKind {
+        {field} Ground(u128)
+        {field} Struct { fields: Vec<Variable> }
+        {field} Vector { fields: Vec<Variable> }
+        {field} External
+
+        find_width(&self): u128
+    }
+
+}
+
+package "trace_pointer.rs" {
+
+    ' trace_pointer.rs
+    interface "TraceGetter" {
+        {abstract} get_trace_path(&self): Vec<&String>
+        {abstract} get_trace_value(&self): &TraceValue
+        __ fn with default implementation __
+        get_trace_name(&self): Option<&String>
+
+    }
+    interface "TraceFinder" {
+        {abstract} find_trace(&self, path: &[String]): \n\tOption<Arc<RwLock<dyn TraceGetter>>>
+    }
+    enum ConstValue {
+        __Enum variants__
+        {field} Binary(Vec<u8>, u32)
+        {field} FourValue(Vec<u8>, u32)
+        {field} String(String)
+        {field} Real(f64)
+    }
+    enum TraceValue {
+        __Enum variants__
+        {field} RefTraceName(String)
+        {field} Constant(ConstValue)
+        {field} RefTraceValues(Vec<TraceValue>)
+    }
+}
+
+package "builder.rs" {
+    enum BuilderError {
+        {field} MissingTraceValue(String)
+        {field} MissingTraceValueRequired(String)
+        {field} FailedToBuildVariable(String)
+        {field} GenericFailure(&'static str)
+
+    }
+    interface GenericBuilder {
+        {abstract} build(&mut self): Result<(), BuilderError>
+        {abstract} get_ref(&self): Option<&TyVcd>
+        {abstract} get_copy(&self): Option<TyVcd>
+    }
+
+    abstract "TyVcdBuilder<T>" as TyBuilder {
+        + origin_list: Vec<T>
+        + tyvcd: Option<TyVcd>
+    }
+
+    struct "TyVcdBuilder<Hgldd>" as TyHglddBuilder {
+        + init(): Self
+        + with_extra_artifact_scopes(self, extra_scopes: Vec<String>, top_module_name: &String): Self
+        {static} - create_empty_scope_from_instance(hgldd_inst: &hgldd::Instance): ScopeDef
+        {static} - create_variable(hgldd_var: &hgldd::Variable, objects: &Vec<hgldd::Object>): Result<Variable, BuilderError>
+        {static} - update_fields_trace_name(kind: &mut VariableKind, expressions: &[hgldd::Expression])
+        - fill_tyvcd_subscopes(&mut self) -> Result<(), BuilderError>
+        {static} - create_type_info_or_default<F: Fn() -> String>( src_lang_tp: Option<&hgldd::SourceLangType>, default_type_name: F)
+    }
+
+
+    ' the specialization goes with hgldd
+
+    package "helper" {
+
+    }
+
+}
+
+
+' relations
+
+' relation between TraceValue and ConstValue
+TraceValue::Constant --> "ConstValue": can be
+TraceGetter::get_trace_value --> "TraceValue": return
+TraceFinder::find_trace --> "TraceGetter": return
+' ConstValue <-- TraceValue::Constant : can be
+' TraceValue <-- TraceGetter::get_trace_value : return
+' TraceGetter <--  TraceFinder::find_trace : return
+
+TraceFinder <|-- TyVcd
+
+' tyvcd may have multiple scopes
+TyVcd "1" o-- "0..*" ScopeDef
+ScopeDef "1" *-- "1" TraceValue
+TraceGetter <|-- ScopeDef
+
+' variable
+ScopeDef "1" *-- "0..*" Variable
+Variable "1" *-- "1" TraceValue
+TraceGetter <|-- Variable
+
+TypeInfo "1" -l-* "1" ScopeDef
+TypeInfo "1" --* "1" Variable
+
+TypeInfo "1" *-- "0..*" ConstructorParams
+
+Variable "1" *-- "1" VariableKind
+
+TyBuilder <|-- TyHglddBuilder
+GenericBuilder <|-- TyHglddBuilder
+
+TyVcd "0..*" *-u- "1" TyHglddBuilder
+'todo link hgldd
+TyHglddBuilder "1" *-u- "0..*" Hgldd
+
+
+@enduml
