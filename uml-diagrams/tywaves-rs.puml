@@ -15,22 +15,111 @@ root {
 }
 sequenceDiagram {
 
-  group {
-    LineThickness 2 
-    LineColor TYWAVES_TXT
-    LineStyle 3
-    padding 50
-    margin 50
-  }
-  groupHeader {
-    FontStyle plain
-    BackGroundColor TYWAVES_BG
-    LineColor TYWAVES_TXT
-    LineStyle 3
-    padding 10
-    margin 10
-  }
+'   group {
+'     LineThickness 2 
+'     ' LineColor TYWAVES_TXT
+'     LineStyle 3
+'     padding 50
+'     margin 50
+'   }
+'   groupHeader {
+'     FontStyle plain
+'     ' BackGroundColor TYWAVES_BG
+'     ' LineColor TYWAVES_TXT
+'     LineStyle 3
+'     padding 10
+'     margin 10
+'   }
 }
 </style>
+
+actor "User" as User
+participant "SurferState" as SurferState
+
+participant "TywavesTranslator" as Translator #TYWAVES_BG
+participant "TyVcdBuilder" as Builder #TYWAVES_BG
+participant VcdRewriter as VcdRewriter #TYWAVES_BG
+
+
+' run surfer with cli args: hgldd_dir, trace file
+' activate SurferMain
+User -> SurferState: withparams
+
+activate SurferState
+
+...
+
+opt "args.hgldd_dir\nis some"
+	SurferState -> Translator: load in thread
+	activate Translator
+end
+
+	note right of Translator
+		This occurs only if
+		`args.hgldd_dir` is some
+	end note
+	Translator -[#TYWAVES_TXT]> Translator: $tywaves_txt(parse_hgldd_dir)
+	activate Translator
+	Translator -[#TYWAVES_TXT]> Builder: $tywaves_txt(build) 
+	activate Builder
+	create participant TyVcd as TyVcd #TYWAVES_BG
+	Builder -[#TYWAVES_TXT]> TyVcd: $tywaves_txt(create)
+		' Builder -> Builder: read hgldd and \nbuild the TyVcd \nscope hierarchy	
+		' Builder -> Builder: fill the subscopes	
+	TyVcd --[#TYWAVES_TXT]> Translator: $tywaves_txt("return TyVcd")
+	deactivate Builder
+	Translator -[#TYWAVES_TXT]> Translator: $tywaves_txt("init state with TyVcd")
+	Translator -[#TYWAVES_TXT]> SurferState: $tywaves_txt("send translator state")
+	deactivate Translator
+
+opt "args.waves\nis some"
+	SurferState -[#TYWAVES_TXT]> Translator: $tywaves_txt("vcd_rewrite")
+	activate Translator
+
+	Translator -[#TYWAVES_TXT]> VcdRewriter: $tywaves_txt("rewrite")
+	activate VcdRewriter
+	VcdRewriter -[#TYWAVES_TXT]-> SurferState: $tywaves_txt("vcd_path")
+	deactivate VcdRewriter
+	deactivate Translator
+
+	SurferState -[#TYWAVES_TXT]> SurferState: $tywaves_txt("load waves") \n<color: #Red>(loaded from a trace for now)</color>
+	activate SurferState
+	deactivate SurferState
+
+	SurferState -> User: show empty UI
+end
+
+note right of SurferState
+	The UI is running,
+	the translator and 
+	the trace values are loaded
+end note
+
+...
+
+note right of User
+	The next part sums up the steps done when a user select a signal
+end note
+
+User -> SurferState: select a signal from the UI
+SurferState -> Translator: translate a signal
+	activate Translator
+	Translator -[#TYWAVES_TXT]> TyVcd: $tywaves_txt("find_trace (trace_path)")
+	activate TyVcd
+	TyVcd -[#TYWAVES_TXT]-> Translator: $tywaves_txt("return TraceGetter")
+	deactivate TyVcd
+	SurferState -> Translator: "pass from value" 
+	Translator -[#TYWAVES_TXT]-> SurferState: $tywaves_txt("return translated value")
+	SurferState -[#TYWAVES_TXT]-> User: $tywaves_txt("display value with typed representation")
+	deactivate TyVcd
+	deactivate Translator
+...
+SurferState <- User: Shutdown
+SurferState --> User: Done
+deactivate SurferState
+deactivate Translator
+
+
+
 
 @enduml
