@@ -13,3 +13,6 @@ Here the portion of sequence diagram highlighting the steps in CIRCT.
 
 ## Sequence diagram of Surfer and Tywaves-rs side
 Here the portion of sequence diagram highlighting the steps in the viewer.
+
+![hgldd](./uml-diagrams/tywaves-rs-hgldd.puml)
+![tvcd](./uml-diagrams/tywaves-rs-tyvcd.puml)
