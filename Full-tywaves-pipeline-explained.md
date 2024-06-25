@@ -20,3 +20,6 @@ Here the portion of sequence diagram highlighting the steps in the viewer.
 
 ![tywaves-rs-tyvcd](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/9d997f8e-0ea6-4bad-bf3f-5c8738346892)
 
+![tywaves-rs](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/24053c63-e237-4b3e-b597-dfedf4a6ac1e)
+
+
