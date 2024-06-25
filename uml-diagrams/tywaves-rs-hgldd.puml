@@ -1,131 +1,135 @@
 @startuml
 
 set separator none
-package spec.rs {
-    !startsub HGLDD
-    struct "Hgldd" {
-        + header: Header
-        + objects: Vec<Object>
+package hgldd {
+    package reader.rs {
+        
     }
-    !endsub
+    package spec.rs {
+        !startsub HGLDD
+        struct "Hgldd" {
+            + header: Header
+            + objects: Vec<Object>
+        }
+        !endsub
 
-    struct "Header" {
-        + version: String
-        + file_info: Vec<String>
-        + hdl_file_index: Option<u32>
+        struct "Header" {
+            + version: String
+            + file_info: Vec<String>
+            + hdl_file_index: Option<u32>
+        }
+
+        struct "Object" {
+            + kind: ObjectKind
+            + hgl_obj_name: String
+            + hdl_module_name: Option<String>
+            + is_ext_module: Option<u8>
+            + hgl_loc: Option<Location>
+            + hdl_loc: Option<Location>
+            + port_vars: Vec<Variable>
+            + children: Option<Vec<Instance>>
+            + source_lang_type_info: Option<SourceLangType>
+            + new(): Self
+            + with_children((mut self, children: Vec<Instance>): Self
+        }
+
+        enum ObjectKind  {
+            Module
+            Struct
+        }
+
+        struct "Variable" {
+            + var_name: String
+            + hgl_loc: Option<Location>
+            + hdl_loc: Option<Location>
+            + value_expr: Option<Expression>
+            + type_name: Option<TypeName>
+            + packed_range: Option<PackedRange>
+            + unpacked_range: Option<UnpackedRange>
+            + source_lang_type_info: Option<SourceLangType>
+        }
+
+        struct "SourceLangType" {
+            + type_name: Option<String>
+            + params: Option<Vec<ConstructorParams>>
+        }
+
+        struct "ConstructorParams" {
+            + name: String
+            + tpe: String
+            + value: Option<String>
+        }
+
+        struct "Instance" {
+            + name_id: String
+            + hdl_obj_name: Option<String>
+            + hgl_module_name: Option<String>
+            + hdl_module_name: Option<String>
+            + hgl_loc: Option<Location>
+            + hdl_loc: Option<Location>
+            + port_vars: Option<Vec<Variable>>
+            + children: Option<Vec<Instance>>
+            + new(): Self
+
+        }
+
+        enum Expression {
+            {field} SigName(String)
+            {field} BitVector(String)
+            {field} IntegerNum(u32)
+            {field} Operator { opcode: Opcode, operands: Vec<Expression> }
+        }
+
+        struct "PackedRange(u32, u32)" as PackedRange {
+        }
+
+        struct "UnpackedRange(Vec<u32>)" as UnpackedRange {
+        }
+
+        enum TypeName {
+            Logic
+            Bit
+            {field} Custom(String)
+        }
+        struct "Location" {
+            + file_idx: u32
+            + begin_line: Option<u32>
+            + end_line: Option<u32>
+            + begin_column: Option<u32>
+            + end_column: Option<u32>
+        }
+
+        enum Opcode {
+            Struct
+            UnaryOrXor
+            And
+            Or
+            Add
+            Sub
+            Mul
+            Div
+            Mod
+            ShiftLeft
+            ShiftRight
+            ShiftRightSigned
+            Eq
+            NotEq
+            CEq
+            CNotEq
+            WEq
+            WNotEq
+            LessThan
+            GreaterThan
+            LessEq
+            GreaterEq
+            Concat
+            Replicate
+            Extract
+            Mux
+        }
+
     }
-
-    struct "Object" {
-        + kind: ObjectKind
-        + hgl_obj_name: String
-        + hdl_module_name: Option<String>
-        + is_ext_module: Option<u8>
-        + hgl_loc: Option<Location>
-        + hdl_loc: Option<Location>
-        + port_vars: Vec<Variable>
-        + children: Option<Vec<Instance>>
-        + source_lang_type_info: Option<SourceLangType>
-        + new(): Self
-        + with_children((mut self, children: Vec<Instance>): Self
-    }
-
-    enum ObjectKind  {
-        Module
-        Struct
-    }
-
-    struct "Variable" {
-        + var_name: String
-        + hgl_loc: Option<Location>
-        + hdl_loc: Option<Location>
-        + value_expr: Option<Expression>
-        + type_name: Option<TypeName>
-        + packed_range: Option<PackedRange>
-        + unpacked_range: Option<UnpackedRange>
-        + source_lang_type_info: Option<SourceLangType>
-    }
-
-    struct "SourceLangType" {
-        + type_name: Option<String>
-        + params: Option<Vec<ConstructorParams>>
-    }
-
-    struct "ConstructorParams" {
-        + name: String
-        + tpe: String
-        + value: Option<String>
-    }
-
-    struct "Instance" {
-        + name_id: String
-        + hdl_obj_name: Option<String>
-        + hgl_module_name: Option<String>
-        + hdl_module_name: Option<String>
-        + hgl_loc: Option<Location>
-        + hdl_loc: Option<Location>
-        + port_vars: Option<Vec<Variable>>
-        + children: Option<Vec<Instance>>
-        + new(): Self
-
-    }
-
-    enum Expression {
-        {field} SigName(String)
-        {field} BitVector(String)
-        {field} IntegerNum(u32)
-        {field} Operator { opcode: Opcode, operands: Vec<Expression> }
-    }
-
-    struct "PackedRange(u32, u32)" as PackedRange {
-    }
-
-    struct "UnpackedRange(Vec<u32>)" as UnpackedRange {
-    }
-
-    enum TypeName {
-        Logic
-        Bit
-        {field} Custom(String)
-    }
-    struct "Location" {
-        + file_idx: u32
-        + begin_line: Option<u32>
-        + end_line: Option<u32>
-        + begin_column: Option<u32>
-        + end_column: Option<u32>
-    }
-
-    enum Opcode {
-        Struct
-        UnaryOrXor
-        And
-        Or
-        Add
-        Sub
-        Mul
-        Div
-        Mod
-        ShiftLeft
-        ShiftRight
-        ShiftRightSigned
-        Eq
-        NotEq
-        CEq
-        CNotEq
-        WEq
-        WNotEq
-        LessThan
-        GreaterThan
-        LessEq
-        GreaterEq
-        Concat
-        Replicate
-        Extract
-        Mux
-    }
-
 }
-
 
 Hgldd "1" *-- "1" Header
     Hgldd "1" *-- "0..*" Object
