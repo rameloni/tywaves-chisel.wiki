@@ -14,7 +14,9 @@ Here the portion of sequence diagram highlighting the steps in CIRCT.
 ## Sequence diagram of Surfer and Tywaves-rs side
 Here the portion of sequence diagram highlighting the steps in the viewer.
 
-![tywaves-rs-hgldd](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/6d2cb434-8604-4ad6-ac14-f9bd9818d7dc)
 
-![tywaves-rs-tyvcd](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/6617731b-8e20-4091-8a8c-5e0b2721459d)
+![tywaves-rs-hgldd](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/da89b37b-ccca-4af5-ba37-5a9fd9e56c60)
+
+
+![tywaves-rs-tyvcd](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/9d997f8e-0ea6-4bad-bf3f-5c8738346892)
 
