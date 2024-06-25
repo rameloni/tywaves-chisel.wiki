@@ -1,7 +1,10 @@
 @startuml
 set separator none
+
+skinparam linetype ortho
+
 package hgldd::spec.rs {
-!includesub tywaves-rs-hgldd.puml!HGLDD
+    !includesub tywaves-rs-hgldd.puml!HGLDD
 }
 package tyvcd {
     package "spec.rs" {
@@ -20,11 +23,11 @@ package tyvcd {
             + name: String
             + high_level_info: TypeInfo
             __ constructors __
-            + empty(): ScopeDef
-            + from_other(other: &ScopeDef): ScopeDef
+            {static} + empty(trace_name: String, name: String, high_level_info: TypeInfo): Self
+            {static} + from_other(other: &ScopeDef, trace_name: String): Self
             __ finders __
-            - find_subscope(): Option<Arc<RwLock<ScopeDef>>>
-            - find_variable(): Option<&Variable>
+            {static} - find_subscope(parent: &Arc<RwLock<ScopeDef>>, name: &str): \n\tOption<Arc<RwLock<ScopeDef>>>
+            - find_variable(&self, name: &str): Option<&Variable>
         }
 
 
@@ -34,7 +37,7 @@ package tyvcd {
             + name: String
             + high_level_info: TypeInfo
             + kind: VariableKind
-            + new(): Variable
+            {static} + new(trace_value: TraceValue, name: String, high_level_info: TypeInfo, kind: VariableKind): Self
             # update_trace_value(&mut self, trace_value: TraceValue)
             - find_var(&self, trace_name: &str) -> Option<&Self>
         }
@@ -44,7 +47,7 @@ package tyvcd {
         struct "TypeInfo" {
             + type_name: String
             + params: Vec<ConstructorParams>
-            + new(): TypeInfo
+            {static} + new(type_name: String, params: Vec<ConstructorParams>): Self
         }
 
 
@@ -62,7 +65,7 @@ package tyvcd {
             {field} Vector { fields: Vec<Variable> }
             {field} External
 
-            find_width(&self): u128
+            + find_width(&self): u128
         }
 
     }
@@ -115,20 +118,23 @@ package tyvcd {
         }
 
         struct "TyVcdBuilder<Hgldd>" as TyHglddBuilder {
-            + init(): Self
+            {static} + init(hgldd_list: Vec<hgldd::Hgldd>): Self
             + with_extra_artifact_scopes(self, extra_scopes: Vec<String>, top_module_name: &String): Self
             {static} - create_empty_scope_from_instance(hgldd_inst: &hgldd::Instance): ScopeDef
-            {static} - create_variable(hgldd_var: &hgldd::Variable, objects: &Vec<hgldd::Object>): Result<Variable, BuilderError>
+            {static} - create_variable(hgldd_var: &hgldd::Variable, objects: &Vec<hgldd::Object>): \n\tResult<Variable, BuilderError>
             {static} - update_fields_trace_name(kind: &mut VariableKind, expressions: &[hgldd::Expression])
-            - fill_tyvcd_subscopes(&mut self) -> Result<(), BuilderError>
-            {static} - create_type_info_or_default<F: Fn() -> String>( src_lang_tp: Option<&hgldd::SourceLangType>, default_type_name: F)
+            - fill_tyvcd_subscopes(&mut self): Result<(), BuilderError>
+            {static} - create_type_info_or_default<F: Fn() -> String>(\n\tsrc_lang_tp: Option<&hgldd::SourceLangType>, default_type_name: F\n\t)
         }
 
 
         ' the specialization goes with hgldd
 
         package "helper" {
-
+            object functions {
+                fn get_trace_value_from_expression(\n\texpression: Option<&hgldd::Expression>\n\t)
+                fn get_sub_expressions(\n\texpression: Option<&hgldd::Expression>\n\t)
+            }
         }
 
     }
@@ -169,7 +175,15 @@ GenericBuilder <|-- TyHglddBuilder
 
 TyVcd "0..*" *-u- "1" TyHglddBuilder
 'todo link hgldd
-TyHglddBuilder "1" *-u- "0..*" Hgldd
+' TyHglddBuilder "1" *----- "0..*" Hgldd
+Hgldd "1" *-r- "0..*" TyHglddBuilder
+Hgldd -[hidden]d- GenericBuilder
+Hgldd -[hidden]-- TyBuilder
 
+helper <-l- "TyHglddBuilder" : uses
+TyHglddBuilder -u-> "BuilderError" : may raise
+GenericBuilder -l-> "BuilderError" : may raise
+
+BuilderError -- "TyBuilder"
 
 @enduml

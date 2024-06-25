@@ -1,9 +1,23 @@
 @startuml
 
 set separator none
+skinparam linetype ortho
+
 package hgldd {
     package reader.rs {
-        
+        enum HglddReaderError {
+            {field} IoError(std::io::Error)
+            {field}SerdeError(serde_json::Error)
+        }
+        object functions {
+            pub fn drop_comments(hgldd_str: &str): String
+            pub fn parse_hgldds(hgldd_str: &str): \n\tResult<Vec<Hgldd>, HglddReaderError>
+            pub fn parse_hgldd_file(hgldd_path: &Path): \n\tResult<Vec<Hgldd>, HglddReaderError>
+            pub fn parse_hgldd_dir(hgldd_dir_path: &Path): \n\tResult<Vec<Hgldd>, HglddReaderError>
+            pub fn add_extra_modules( hgldds: Vec<Hgldd>, \n\textra_modules: Vec<String>, top_module_name: &String): Vec<Hgldd>
+        }
+
+        HglddReaderError <-d- functions: may raise
     }
     package spec.rs {
         !startsub HGLDD
@@ -29,8 +43,8 @@ package hgldd {
             + port_vars: Vec<Variable>
             + children: Option<Vec<Instance>>
             + source_lang_type_info: Option<SourceLangType>
-            + new(): Self
-            + with_children((mut self, children: Vec<Instance>): Self
+            {static} + new(): Self
+            + with_children(mut self, children: Vec<Instance>): Self
         }
 
         enum ObjectKind  {
@@ -134,29 +148,31 @@ package hgldd {
 Hgldd "1" *-- "1" Header
     Hgldd "1" *-- "0..*" Object
 
-    Object "1" *-u- "1" ObjectKind
-    Object "1" *-- "0..1" Location: hgl_loc
-    Object "1" *-- "0..1" Location: hdl_loc
+    Object "1" *-r- "1" ObjectKind
+    Object "1" *-- "0..1" Location
+    ' Object "1" *-- "0..1" Location: hdl_loc
     Object "1" *-- "0..*" Variable
     Object "1" *-- "0..1" SourceLangType
     Object "1" *-- "0..1" Instance
 
 
-    Variable "1" *-u- "0..1" Location: hgl_loc
-    Variable "1" *-u- "0..1" Location: hdl_loc
+    Variable "1" *-u- "0..1" Location
+    ' Variable "1" *-- "0..1" Location: hdl_loc
     Variable "1" *-- "0..1" Expression
     Variable "1" *-- "0..1" TypeName
-    Variable "1" *-- "0..1" PackedRange
-    Variable "1" *-- "0..1" UnpackedRange
+    Variable "1" *--- "0..1" PackedRange
+    Variable "1" *--- "0..1" UnpackedRange
     Variable "1" *-l- "0..1" SourceLangType
 
-    Instance "1" *-r- "0..1" Location: "\thgl_loc\t  "
-    Instance "1" *-r- "0..1" Location: "\thdl_loc\t  "
+
+    Instance "1" *-r- "0..1" Location
+    Location -[hidden]- TypeName
+    ' Instance "1" *-- "0..1" Location: "\thdl_loc\t  "
     Instance "1" *-- "0..1" Variable
     SourceLangType "1" *-- "0..1" ConstructorParams
 
 
-    Expression -- Opcode
+    Expression "1"--"0..1" Opcode
 
 
 
