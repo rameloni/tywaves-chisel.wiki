@@ -1,1 +1,9 @@
-This wiki contains details about the **internals of the Tywaves project**. It explains the tools involved in the project, the software architecture, and the pipeline, including the changes and contributions made to the Chisel and CIRCT repositories.
+This wiki contains details about the **internals of the Tywaves project**. It explains the tools that are involved in the project, the software architecture, and the pipeline, including the changes and contributions made to the Chisel and CIRCT repositories.
+
+- [Tywaves internals](https://github.com/rameloni/tywaves-chisel-demo/wiki/Tywaves-internals): details about the approach used and software architecture. The backend is now integrated within the Chisel and CIRCT.
+- [Changes in Chisel](https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-Chisel): explanation of all the changes done in the Chisel repository to get type information and pass it to CIRCT.
+- [Changes in CIRCT](https://github.com/rameloni/tywaves-chisel-demo/wiki/Changes-in-CIRCT): explanation of all the changes done in the CIRCT repository to consume the information passed by Chisel and associate it with compiled Verilog.
+- Waveform GUI
+  - [Tywaves-rs](https://github.com/rameloni/tywaves-chisel-demo/wiki/Waveform-GUI:-Tywaves%E2%80%90rs-and-Surfer#tywaves-rs): a Rust library to help Surfer to read debug files (HGLDD) from CIRCT and manipulate debug information.
+  - [Surfer](https://github.com/rameloni/tywaves-chisel-demo/wiki/Waveform-GUI:-Tywaves%E2%80%90rs-and-Surfer#changes-in-surfer): the changes made in Surfer (the waveform UI) to display the waveforms
+- [Sequence and class diagrams](https://github.com/rameloni/tywaves-chisel-demo/wiki/Full-tywaves-pipeline-explained): UML diagrams showing more details of the internal execution, which exact steps changed in the Chisel-CIRCT pipeline and what data structures are used in Tywaves-rs.

@@ -6,7 +6,7 @@
 !return "<color:#DarkCyan>" + $txt + "</color>"
 !endfunction
 
-skinparam ArrowFontSize 14
+skinparam ArrowFontSize 15
 
 <style>
 root {
@@ -150,7 +150,8 @@ activate TopSimulator
                 ChiselStage -> PhaseManager : transform
                 activate PhaseManager
                 PhaseManager -> PhaseManager : run Elaborate
-                PhaseManager -[#TYWAVES_TXT]> PhaseManager : $tywaves_txt("run AddTywavesAnnotations")
+                PhaseManager -[#TYWAVES_TXT]> PhaseManager : $tywaves_txt("run AddTywaves")
+                '\n$tywaves_txt(" annotations")
                 PhaseManager -> PhaseManager : run Convert
                 note right of PhaseManager #TYWAVES_BG
                 Extra debug information: tywaves annotations in firrtl
