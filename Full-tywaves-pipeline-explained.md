@@ -20,8 +20,9 @@ The following section contains some UML diagrams showing some details of the int
 
 Here the portion of sequence diagram highlighting the steps in Chisel.
 
+<!-- ![TywavesSimulator_simulate](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/c68ae8c4-9c5a-4dfd-8baf-c498dbdc0273) | -->
 
-| ![TywavesSimulator_simulate](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/c68ae8c4-9c5a-4dfd-8baf-c498dbdc0273) |
+| ![tywaves-chisel-seq](https://github.com/rameloni/tywaves-chisel-demo/assets/92363051/b0f1e977-333f-4aa7-8681-b51a321b8966)|
 | :--------------------------------------------------------------------------------------------------------------------------------- |
 | Fig. 1: Sequence diagram highlighting the steps in Chisel + when it calls to CIRCT, Verilator, Surfer                              |
 
